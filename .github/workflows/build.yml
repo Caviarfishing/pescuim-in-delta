@@ -8,23 +8,22 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v5
       - run: unzip -q proiect.zip
-      - uses: actions/setup-java@v4
+      - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '17' }
-      - uses: android-actions/setup-android@v3
       - uses: gradle/actions/setup-gradle@v4
         with: { gradle-version: '8.11.1' }
       - run: gradle :app:assembleRelease --no-daemon
         working-directory: DunareWidget
-      - run: cp DunareWidget/app/build/outputs/apk/release/app-release.apk PescuimInDelta.apk
+      - run: cp DunareWidget/app/build/outputs/apk/release/app-release.apk CaviarWeather.apk
       - uses: actions/upload-artifact@v4
         with:
-          name: PescuimInDelta-apk
-          path: PescuimInDelta.apk
+          name: CaviarWeather-apk
+          path: CaviarWeather.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
-          name: Pescuim in Delta Dunarii - ultima versiune
-          files: PescuimInDelta.apk
+          name: Caviar Weather - ultima versiune
+          files: CaviarWeather.apk
           make_latest: true
