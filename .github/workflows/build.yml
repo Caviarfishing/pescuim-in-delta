@@ -1,6 +1,7 @@
 name: Construieste aplicatia
 on:
   push:
+    paths-ignore: ['config.json', '.github/**', 'README.md']
   workflow_dispatch:
 permissions:
   contents: write

@@ -3,9 +3,9 @@
   "culoare_auriu": "#C9A04B",
   "banner_titlu": "Nu uita să eliberezi peștii mari",
   "banner_subtitlu": "Hook te premiază",
-  "anunt": "Versiune nouă: Caviar Weather 3.0! Ca s-o primești: dezinstalează aplicația aceasta și instaleaz-o din nou de pe caviarfishing.github.io/caviar (butonul Descarcă aplicația Android). După asta se actualizează singură.",
+  "anunt": "⚠️ Versiune nouă Caviar Weather 3.0! Apasă butonul de jos „Actualizează”, apoi dezinstalează aplicația aceasta și deschide fișierul descărcat ca s-o instalezi. După asta se actualizează singură.",
   "prag_foarte_bune": 70,
   "prag_bune": 45,
-  "ultima_versiune": 10,
-  "noutati": "Aspect nou: contur auriu, sigla mai mare, banner Hook"
+  "ultima_versiune": 20,
+  "noutati": "Caviar Weather 3.0 - aspect nou, cota cu inel auriu, vremea animata"
 }
