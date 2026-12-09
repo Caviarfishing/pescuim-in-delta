@@ -1,4 +1,6 @@
 name: Construieste aplicatia
+# Aplicatia s-a mutat in proiectul "caviar" (Caviar Weather 3.0, semnatura fixa).
+# Aici doar copiem ultima versiune, ca butonul "Actualizeaza" din aplicatiile vechi sa o descarce.
 on:
   push:
     paths-ignore: ['config.json', '.github/**', 'README.md']
@@ -9,19 +11,7 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
-      - run: unzip -q proiect.zip
-      - uses: actions/setup-java@v5
-        with: { distribution: temurin, java-version: '17' }
-      - uses: gradle/actions/setup-gradle@v4
-        with: { gradle-version: '8.11.1' }
-      - run: gradle :app:assembleRelease --no-daemon
-        working-directory: DunareWidget
-      - run: cp DunareWidget/app/build/outputs/apk/release/app-release.apk CaviarWeather.apk
-      - uses: actions/upload-artifact@v4
-        with:
-          name: CaviarWeather-apk
-          path: CaviarWeather.apk
+      - run: curl -fsSL -o CaviarWeather.apk https://github.com/Caviarfishing/caviar/releases/download/android/CaviarWeather.apk && ls -la CaviarWeather.apk
       - uses: softprops/action-gh-release@v2
         with:
           tag_name: latest
